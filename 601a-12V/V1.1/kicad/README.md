@@ -1,0 +1,1 @@
+This .kicad_pcb is a conversion of the PADS ASCII file native/bitaxeGamma601_V1.1.asc, made with KiCad 10.0.8 (kicad-cli pcb import). It is provided for viewing and for further work in KiCad; the original files and the Gerbers are the reference for manufacturing.
