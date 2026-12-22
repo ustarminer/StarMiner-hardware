@@ -1,6 +1,6 @@
 # StarMiner hardware design files
 
-This repository contains the design files for three StarMiner boards. All three are derivatives of the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). They are not the official Bitaxe Gamma 601 board. The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see `LICENSE`, `NOTICE.md` and `CHANGES.md`.
+This repository contains the design files for three StarMiner boards. All three are derivatives of the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). StarMiner develops the design further: the 601a boards have a 12 V input, their own 5 V converter and a revision divider that the firmware reads. The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see `LICENSE`, `NOTICE.md` and `CHANGES.md`.
 
 Each board comes with the original design files, a KiCad conversion of the PCB, the schematic as PDF, the bill of materials, the Gerber and drill files, and placement data. `CHANGES.md` lists the changes from one revision to the next by reference designator.
 
@@ -101,7 +101,7 @@ The `gerbers/` folder has the same file names for all three boards:
 
 ## Power architecture
 
-The official Bitaxe Gamma 601 takes 5 V DC only. The 601 V1.0 board in this repository is also a 5 V design. The 601a V1.1 and V1.2 boards take 12 V DC.
+The original Bitaxe Gamma 601 takes 5 V DC. The 601 V1.0 board in this repository is also a 5 V design. The 601a V1.1 and V1.2 boards take 12 V DC.
 
 601 V1.0, 5 V input:
 
@@ -141,7 +141,7 @@ At the same power, the input current is lower at 12 V: for a load of about 20 W,
 
 ### Safety note
 
-12 V boards, 12 V fans, 12 V power supplies and 12 V board configurations must not be mixed with 5 V Gamma boards. The official Bitaxe Gamma is 5 V only, and 5 V and 12 V power supplies often use the same plug. A 12 V supply connected to a 5 V board can damage it. Do not load a 12 V board configuration (such as `config-601a.cvs`) onto a 5 V board.
+12 V boards, 12 V fans, 12 V power supplies and 12 V board configurations must not be mixed with 5 V Gamma boards. The original Bitaxe Gamma is 5 V only, and 5 V and 12 V power supplies often use the same plug. A 12 V supply connected to a 5 V board can damage it. Do not load a 12 V board configuration (such as `config-601a.cvs`) onto a 5 V board.
 
 ## Main components
 
