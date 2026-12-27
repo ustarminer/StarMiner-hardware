@@ -2,7 +2,7 @@
 
 This notice is given under section 3.3(b) of the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2).
 
-The designs in this repository were modified by the StarMiner hardware team from the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). This notice was written on 2026-12-20. The files do not give a date for each design change. The dates in the "Files" lines are taken from file names, document dates or file modification times; they are not necessarily the dates of the design changes.
+The designs in this repository were modified by the Ustarminer (formerly StarMiner) hardware team from the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). This notice was written on 2026-12-20. The files do not give a date for each design change. The dates in the "Files" lines are taken from file names, document dates or file modification times; they are not necessarily the dates of the design changes.
 
 ## Changes relative to the Bitaxe Gamma 601 (upstream)
 

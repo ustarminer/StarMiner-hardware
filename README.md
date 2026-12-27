@@ -1,6 +1,6 @@
-# StarMiner hardware design files
+# Ustarminer hardware design files
 
-This repository contains the design files for three StarMiner boards. All three are derivatives of the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). StarMiner develops the design further: the 601a boards have a 12 V input, their own 5 V converter and a revision divider that the firmware reads. The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see `LICENSE`, `NOTICE.md` and `CHANGES.md`.
+This repository contains the design files for three Ustarminer boards. Ustarminer is the new name of StarMiner. All three are derivatives of the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). Ustarminer develops the design further: the 601a boards have a 12 V input, their own 5 V converter and a revision divider that the firmware reads. The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see `LICENSE`, `NOTICE.md` and `CHANGES.md`.
 
 Each board comes with the original design files, a KiCad conversion of the PCB, the schematic as PDF, the bill of materials, the Gerber and drill files, and placement data. `CHANGES.md` lists the changes from one revision to the next by reference designator.
 
@@ -165,7 +165,7 @@ The part numbers are taken from the BOMs and the connections from the schematics
 
 ## Hardware revision detection
 
-The StarMiner firmware identifies the hardware revision by reading the voltage of a resistor divider on GPIO6 of the ESP32-S3 module (R18 from 3.3 V, R19 to ground, C42 on the divider node). The nominal voltage is 3.3 V × R19 / (R18 + R19). Up to 250 mV, or without a stable reading, the revision number is 0. Above 250 mV, the firmware converts the voltage to a revision number in bands of 100 mV. It reports the number after the board name, for example `601a-2`. R18 is 10 kΩ, and the revision is set by the value of R19.
+The Ustarminer firmware identifies the hardware revision by reading the voltage of a resistor divider on GPIO6 of the ESP32-S3 module (R18 from 3.3 V, R19 to ground, C42 on the divider node). The nominal voltage is 3.3 V × R19 / (R18 + R19). Up to 250 mV, or without a stable reading, the revision number is 0. Above 250 mV, the firmware converts the voltage to a revision number in bands of 100 mV. It reports the number after the board name, for example `601a-2`. R18 is 10 kΩ, and the revision is set by the value of R19.
 
 | Reported ID | Voltage on GPIO6 | Nominal R19 for this band (R18 = 10 kΩ) | PCB | Folder |
 |---|---|---|---|---|
@@ -229,4 +229,4 @@ Source location: https://github.com/ustarminer/StarMiner-hardware
 
 ## Maintainer
 
-<img src="https://github.com/satsmith.png?size=40" width="20" height="20" alt=""> Maintained by [SatSmith](https://github.com/satsmith) for StarMiner · [satsmith.github.io](https://satsmith.github.io)
+<img src="https://github.com/satsmith.png?size=40" width="20" height="20" alt=""> Maintained by [SatSmith](https://github.com/satsmith) for Ustarminer · [satsmith.github.io](https://satsmith.github.io)

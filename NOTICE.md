@@ -11,11 +11,11 @@ The upstream repository carries no separate copyright line; all rights in the up
 
 ## Modifications
 
-Modified by the StarMiner hardware team. The modifications are described in `CHANGES.md`, with the dates that the files give. The boards in this repository (601 and 601a) are StarMiner derivatives and are not the official Bitaxe Gamma 601.
+Modified by the Ustarminer (formerly StarMiner) hardware team. The modifications are described in `CHANGES.md`, with the dates that the files give. The boards in this repository (601 and 601a) are Ustarminer derivatives and are not the official Bitaxe Gamma 601.
 
 ## Documentation and conversions
 
-The documentation in this repository (`README.md`, `CHANGES.md`, `NOTICE.md`), the KiCad conversions of the PCBs, the CSV versions of the BOMs and the generated placement files were prepared by SatSmith (https://github.com/satsmith) for StarMiner and are provided under the same licence (CERN-OHL-S v2).
+The documentation in this repository (`README.md`, `CHANGES.md`, `NOTICE.md`), the KiCad conversions of the PCBs, the CSV versions of the BOMs and the generated placement files were prepared by SatSmith (https://github.com/satsmith) for Ustarminer and are provided under the same licence (CERN-OHL-S v2).
 
 ## Licence
 
