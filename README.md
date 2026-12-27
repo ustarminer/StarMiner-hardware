@@ -1,23 +1,76 @@
-# Ustarminer hardware design files
+<p align="center">
+  <picture>
+    <source media="(max-width: 1011px)" srcset=".github/readme/boards-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/boards-dark.svg">
+    <img src=".github/readme/boards-light.svg" alt="Three circuit boards from the back, side by side, drawn from their KiCad files. 601 V1.0, 5 V: 161 places for parts. 601a V1.1, 12 V: 182 places, 21 of them new and golden. 601a V1.2, 12 V: 191 places, 9 of them new and golden.">
+  </picture>
+</p>
 
-This repository contains the design files for three Ustarminer boards. Ustarminer is the new name of StarMiner. All three are derivatives of the Bitaxe Gamma 601 by bitaxeorg (https://github.com/bitaxeorg/bitaxeGamma). Ustarminer develops the design further: the 601a boards have a 12 V input, their own 5 V converter and a revision divider that the firmware reads. The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see `LICENSE`, `NOTICE.md` and `CHANGES.md`.
+# Ustarminer bitcoin miner boards: open hardware design files
 
-Each board comes with the original design files, a KiCad conversion of the PCB, the schematic as PDF, the bill of materials, the Gerber and drill files, and placement data. `CHANGES.md` lists the changes from one revision to the next by reference designator.
+Schematics, KiCad and Gerber files, parts lists and placement data of three bitcoin miner boards, the Ustarminer 601 and 601a. Ustarminer is the new name of StarMiner. All three boards are derivatives of the [Bitaxe Gamma 601](https://github.com/bitaxeorg/bitaxeGamma) by bitaxeorg.
 
-## Contents
+Ustarminer develops the design further: the 601a boards have a 12 V input, their own 5 V converter and a revision divider that the firmware reads. [`CHANGES.md`](CHANGES.md) lists the changes from one revision to the next by reference designator.
 
+Each board comes with the original design files, a KiCad conversion of the PCB, the schematic as PDF, the bill of materials, the Gerber and drill files, and placement data.
+
+The design files are released under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S v2); see [`LICENSE`](LICENSE), [`NOTICE.md`](NOTICE.md) and [`CHANGES.md`](CHANGES.md).
+
+## Take what you need
+
+| | 601 V1.0, 5 V | 601a V1.1, 12 V | 601a V1.2, 12 V |
+|---|---|---|---|
+| **Look at the board** | [KiCad board](601-5V/V1.0/kicad/601-5V_V1.0.kicad_pcb) | [KiCad board](601a-12V/V1.1/kicad/601a-12V_V1.1.kicad_pcb) | [KiCad board](601a-12V/V1.2/kicad/601a-12V_V1.2.kicad_pcb) |
+| **Read the schematic** | [PDF, 4 pages](601-5V/V1.0/schematic.pdf) | [PDF, 4 pages](601a-12V/V1.1/schematic.pdf) | [PDF, 4 pages](601a-12V/V1.2/schematic.pdf) |
+| **Have it made** | [Gerber and drill files](601-5V/V1.0/gerbers) | [Gerber and drill files](601a-12V/V1.1/gerbers) | [Gerber and drill files](601a-12V/V1.2/gerbers) |
+| **Buy the parts** | [parts list](601-5V/V1.0/bom.csv) | [parts list](601a-12V/V1.1/bom.csv) | [parts list](601a-12V/V1.2/bom.csv) |
+| **Place the parts** | [positions](601-5V/V1.0/position.csv) | [positions](601a-12V/V1.1/position.csv) | [positions](601a-12V/V1.2/position.csv) |
+| **Change the design** | [original files](601-5V/V1.0/native) | [original files](601a-12V/V1.1/native) | [original files](601a-12V/V1.2/native) |
+| **Read the board settings** ([only to read](#notes-on-the-files)) |  | [board settings](601a-12V/V1.1/config-601a.cvs) | [board settings](601a-12V/V1.2/config-601a.cvs) |
+
+## Open it in two minutes
+
+1. Take the files:
+
+   ```sh
+   git clone https://github.com/ustarminer/StarMiner-hardware.git
+   ```
+
+2. Get [KiCad 10](https://www.kicad.org/download/).
+3. Open `601a-12V/V1.2/kicad/601a-12V_V1.2.kicad_pcb` in its PCB Editor. `Alt+3` shows the board in 3D.
+
+Without KiCad: the schematics are PDF files, and [the board page](https://ustarminer.github.io/board/) shows each sheet of the board in your browser.
+
+## Order boards
+
+- **At any board factory:** send the `gerbers/` folder of the board that you want. Four copper layers, 100 × 56.5 mm, finest track 0.1 mm, smallest hole 0.2 mm; [here are the other numbers](#pcb-fabrication-data). Tell the factory that the edge of the board and the four 3.2 mm holes for the cooler are drawn in `Drill.pho`.
+- **From the maker of the miner:** Ustarminer supplies [bare boards, boards with their parts, and the parts](https://getbitcoinminer.pages.dev/parts/board/), and can make [a board that you have changed](https://getbitcoinminer.pages.dev/make/), from ten of a kind.
+- **Before the first power-on:** the cooler goes on first, and the [safety note](#safety-note) says which power supply fits.
+
+If you pass boards on, give the design files with them, or say where they are, with your changes if you made any: the licence asks for it, and the next person can go on from there.
+
+Around the boards: [the firmware](https://github.com/ustarminer/StarMiner) · [the miner in 3D](https://ustarminer.github.io) · [the film](https://ustarminer.github.io/film/) · [repair](https://satsmith.github.io/repair/) · [get one](https://getbitcoinminer.pages.dev)
+
+<details>
+<summary>Contents</summary>
+
+- [Take what you need](#take-what-you-need)
+- [Open it in two minutes](#open-it-in-two-minutes)
+- [Order boards](#order-boards)
 - [Boards at a glance](#boards-at-a-glance)
-- [Repository layout](#repository-layout)
-- [Files in each board folder](#files-in-each-board-folder)
 - [Power architecture](#power-architecture)
 - [Main components](#main-components)
 - [Hardware revision detection](#hardware-revision-detection)
 - [PCB fabrication data](#pcb-fabrication-data)
+- [Repository layout](#repository-layout)
+- [Files in each board folder](#files-in-each-board-folder)
 - [How to open the files](#how-to-open-the-files)
 - [Notes on the files](#notes-on-the-files)
 - [Checks on the published files](#checks-on-the-published-files)
 - [Files published in June 2026](#files-published-in-june-2026)
 - [Licence](#licence)
+
+</details>
 
 ## Boards at a glance
 
@@ -45,59 +98,6 @@ flowchart LR
     A -->|"12 V input, 5 V converter, revision divider"| B["601a V1.1, 12 V"]
     B -->|"capacitor changes, PWR_EN, R19"| C["601a V1.2, 12 V"]
 ```
-
-## Repository layout
-
-```
-README.md           this file
-CHANGES.md          modification notice (CERN-OHL-S v2, section 3.3)
-NOTICE.md           origin, licence and attribution notices
-LICENSE             text of the CERN-OHL-S v2
-SHA256SUMS          SHA-256 checksums of the files
-.gitattributes      turns off line-ending conversion in Git, so that the files stay byte-identical
-601-5V/
-    V1.0/           601 V1.0, 5 V input
-601a-12V/
-    V1.1/           601a V1.1, 12 V input
-    V1.2/           601a V1.2, 12 V input
-```
-
-Each board folder has the same layout:
-
-```
-native/             original PADS files (.sch, .pcb) and their ASCII exports (.txt, .asc)
-kicad/              PCB converted to KiCad 10 (.kicad_pcb)
-gerbers/            Gerber and drill files with the PADS reports
-schematic.pdf       schematic, 4 pages
-bom.csv             bill of materials
-position.csv        component placement
-config-601a.cvs     board configuration for the firmware (12 V boards)
-```
-
-## Files in each board folder
-
-| Path | Content | 601-5V V1.0 | 601a-12V V1.1 | 601a-12V V1.2 |
-|---|---|---|---|---|
-| `native/*.sch`, `native/*.pcb` | Original design files as provided by the designer, unchanged (PADS Logic schematic, PADS Layout PCB) | 2 files | 2 files | 2 files |
-| `native/*.txt`, `native/*.asc` | Schematic as PADS Logic ASCII (`.txt`) and PCB as PADS ASCII (`.asc`) | 2 files | 2 files | 2 files |
-| `kicad/` | PCB converted to KiCad 10 format (`.kicad_pcb`), with a note on the conversion | 2 files | 2 files | 2 files |
-| `schematic.pdf` | Schematic, printed from the original design | 4 pages | 4 pages | 4 pages |
-| `bom.csv` | Bill of materials with alternative parts, converted from the designer's spreadsheet | 110 designators | 124 designators | 132 designators |
-| `gerbers/` | Gerber and drill files from the designer's fabrication package, with the PADS aperture and drill reports | 25 files | 25 files | 25 files |
-| `position.csv` | Component placement, generated from the KiCad board | 161 footprints | 182 footprints | 191 footprints |
-| `config-601a.cvs` | Board configuration file for the firmware (12 V settings for the TPS546 power stage) | | 1 file | 1 file |
-
-The `gerbers/` folder has the same file names for all three boards:
-
-| File | Content |
-|---|---|
-| `Routing-Top.pho`, `Routing-GND.pho`, `Routing-POWER.pho`, `Routing-Bottom.pho` | the four copper layers |
-| `Solder-Top.pho`, `Solder-Bottom.pho` | solder mask |
-| `Paste-Top.pho`, `Paste-Bottom.pho` | solder paste |
-| `Silkscreen-Top.pho`, `Silkscreen-Bottom.pho` | silkscreen |
-| `Drill.pho` | drill drawing |
-| `NC Drill.drl`, `NC Drill.lst`, `NC Drill.rep` | NC drill data, drill listing and drill report |
-| `*.rep` (one for each `.pho` file) | aperture report for the Gerber file of the same name |
 
 ## Power architecture
 
@@ -188,10 +188,64 @@ Fabrication parameters, the same for all three boards. The layer count, the boar
 | Base material | TG150 laminate (KB) |
 | Solder mask colour | matte black |
 | Vias covered with solder mask | covered completely, with no exposed copper |
-| Panel | 4 boards per panel (the Gerber files contain a single board) |
+| Panel | the Gerber files contain a single board; the factory puts several on one panel |
 | Gerber format | RS-274-X, inches, produced by PADS |
 
 The stack-up stored in the PADS files (and therefore in the KiCad conversions) has a total thickness of about 1.53 mm.
+
+## Repository layout
+
+```
+README.md           this file
+CHANGES.md          modification notice (CERN-OHL-S v2, section 3.3)
+NOTICE.md           origin, licence and attribution notices
+LICENSE             text of the CERN-OHL-S v2
+SHA256SUMS          SHA-256 checksums of the files
+.github/readme/     the picture at the top of this page
+.gitattributes      turns off line-ending conversion in Git, so that the files stay byte-identical
+601-5V/
+    V1.0/           601 V1.0, 5 V input
+601a-12V/
+    V1.1/           601a V1.1, 12 V input
+    V1.2/           601a V1.2, 12 V input
+```
+
+Each board folder has the same layout:
+
+```
+native/             original PADS files (.sch, .pcb) and their ASCII exports (.txt, .asc)
+kicad/              PCB converted to KiCad 10 (.kicad_pcb)
+gerbers/            Gerber and drill files with the PADS reports
+schematic.pdf       schematic, 4 pages
+bom.csv             bill of materials
+position.csv        component placement
+config-601a.cvs     board configuration for the firmware (12 V boards)
+```
+
+## Files in each board folder
+
+| Path | Content | 601-5V V1.0 | 601a-12V V1.1 | 601a-12V V1.2 |
+|---|---|---|---|---|
+| `native/*.sch`, `native/*.pcb` | Original design files as provided by the designer, unchanged (PADS Logic schematic, PADS Layout PCB) | 2 files | 2 files | 2 files |
+| `native/*.txt`, `native/*.asc` | Schematic as PADS Logic ASCII (`.txt`) and PCB as PADS ASCII (`.asc`) | 2 files | 2 files | 2 files |
+| `kicad/` | PCB converted to KiCad 10 format (`.kicad_pcb`), with a note on the conversion | 2 files | 2 files | 2 files |
+| `schematic.pdf` | Schematic, printed from the original design | 4 pages | 4 pages | 4 pages |
+| `bom.csv` | Bill of materials with alternative parts, converted from the designer's spreadsheet | 110 designators | 124 designators | 132 designators |
+| `gerbers/` | Gerber and drill files from the designer's fabrication package, with the PADS aperture and drill reports | 25 files | 25 files | 25 files |
+| `position.csv` | Component placement, generated from the KiCad board | 161 footprints | 182 footprints | 191 footprints |
+| `config-601a.cvs` | Board configuration file for the firmware (12 V settings for the TPS546 power stage) | | 1 file | 1 file |
+
+The `gerbers/` folder has the same file names for all three boards:
+
+| File | Content |
+|---|---|
+| `Routing-Top.pho`, `Routing-GND.pho`, `Routing-POWER.pho`, `Routing-Bottom.pho` | the four copper layers |
+| `Solder-Top.pho`, `Solder-Bottom.pho` | solder mask |
+| `Paste-Top.pho`, `Paste-Bottom.pho` | solder paste |
+| `Silkscreen-Top.pho`, `Silkscreen-Bottom.pho` | silkscreen |
+| `Drill.pho` | drill drawing |
+| `NC Drill.drl`, `NC Drill.lst`, `NC Drill.rep` | NC drill data, drill listing and drill report |
+| `*.rep` (one for each `.pho` file) | aperture report for the Gerber file of the same name |
 
 ## How to open the files
 
@@ -203,7 +257,7 @@ The stack-up stored in the PADS files (and therefore in the KiCad conversions) h
 
 - `bom.csv`: UTF-8 CSV with the original columns. Column headings and descriptions are in Chinese, as in the source spreadsheet. The columns are: item number, material name, specification (value, package, part number, manufacturer), quantity, reference designators. The sheet lists the assembly levels one after another, ending with the parts of the surface-mount assembly, and the item numbers start again at each level. Within a level, rows with the same item number are alternatives for the same positions. A sourcing note and the name of the PCB fabricator were removed from the specification column; nothing else was changed.
 - `position.csv` was exported with `kicad-cli pcb export pos` from the converted KiCad board in `kicad/`; compare it with the Gerbers before using it for assembly. The `Val` column shows the part type names from the PCB file; use `bom.csv` for values (for example, R19 on V1.2 is listed as 1.5 kΩ in the BOM, while the PCB part type still reads 1K).
-- `config-601a.cvs` is the same file as `config-601a.cvs` on the `601a` branch of the firmware repository.
+- `config-601a.cvs` is the same file as `config-601a.cvs` on the `601a` branch of the firmware repository. It is here to read: the build of the firmware makes settings of its own. Please do not write this file to your miner. It switches on the test of the production line, which waits for a test tool on USB.
 - `native/*.asc` and `native/*.txt` are ASCII exports from PADS. The values of the library source-path attributes (`Source_Path`, `Source Path`, `Translator.Source.FileName`), which held file paths of the part libraries, were cleared in these exports; nothing else was changed.
 - Gerber `.rep` and `.lst` files are aperture and drill reports produced by PADS together with the Gerber files.
 - The V1.1 PCB files (`.pcb`, `.asc`) and the V1.1 Gerber files (`.pho`) carry the job name `bitaxeGamma601_V1.0.pcb` in their headers. The revision text on the board itself reads `V1.1`.
