@@ -283,4 +283,6 @@ Source location: https://github.com/ustarminer/StarMiner-hardware
 
 ## Maintainer
 
+A question about a file, or is something missing? [Open an issue](https://github.com/ustarminer/StarMiner-hardware/issues/new/choose).
+
 <img src="https://github.com/satsmith.png?size=40" width="20" height="20" alt=""> Maintained by [SatSmith](https://github.com/satsmith) for Ustarminer · [satsmith.github.io](https://satsmith.github.io)
